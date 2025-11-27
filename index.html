@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mãozinhas - Um jeito gentil de ensinar autonomia</title>
+    <meta name="description" content="Mãozinhas transforma tarefas em pequenas conquistas, ajudando crianças neurodivergentes a criarem rotina, foco e confiança." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+        background: #ffffff;
+        color: #1a1a2e;
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* Header */
+      header {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        padding: 20px 0;
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        border-bottom: 1px solid rgba(75, 163, 199, 0.1);
+      }
+
+      .header-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        text-decoration: none;
+      }
+
+      .logo-img {
+        width: 60px;
+        height: 60px;
+        border-radius: 16px;
+        box-shadow: 0 4px 12px rgba(75, 163, 199, 0.2);
+        transition: transform 0.3s ease;
+      }
+
+      .logo-img:hover {
+        transform: scale(1.05);
+      }
+
+      .logo-text {
+        font-size: 28px;
+        font-weight: 800;
+        background: linear-gradient(135deg, #4ba3c7 0%, #63d1b3 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        letter-spacing: -0.5px;
+      }
+
+      .download-btn-header {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: linear-gradient(135deg, #4ba3c7 0%, #63d1b3 100%);
+        color: white;
+        padding: 12px 24px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: 600;
+        box-shadow: 0 4px 16px rgba(75, 163, 199, 0.3);
+        transition: all 0.3s ease;
+      }
+
+      .download-btn-header:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 24px rgba(75, 163, 199, 0.4);
+      }
+
+      /* Hero Section */
+      .hero {
+        padding: 100px 0 120px;
+        text-align: center;
+        background: linear-gradient(180deg, #f8fcff 0%, #ffffff 100%);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(circle, rgba(99, 209, 179, 0.15) 0%, transparent 70%);
+        top: -200px;
+        left: -100px;
+        border-radius: 50%;
+        animation: float 8s ease-in-out infinite;
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(circle, rgba(75, 163, 199, 0.12) 0%, transparent 70%);
+        bottom: -150px;
+        right: -100px;
+        border-radius: 50%;
+        animation: float 10s ease-in-out infinite reverse;
+      }
+
+      @keyframes float {
+        0%, 100% {
+          transform: translate(0, 0);
+        }
+        50% {
+          transform: translate(30px, -30px);
+        }
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+      }
+
+      .hero h1 {
+        font-size: 64px;
+        color: #1a1a2e;
+        margin-bottom: 24px;
+        font-weight: 800;
+        letter-spacing: -2px;
+        line-height: 1.1;
+      }
+
+      .hero-gradient-text {
+        background: linear-gradient(135deg, #4ba3c7 0%, #63d1b3 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .hero .subtitle {
+        font-size: 24px;
+        color: #4a5568;
+        max-width: 750px;
+        margin: 0 auto 48px;
+        line-height: 1.7;
+        font-weight: 500;
+      }
+
+      .cta-buttons {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-bottom: 60px;
+      }
+
+      .cta-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: linear-gradient(135deg, #4ba3c7 0%, #63d1b3 100%);
+        color: white;
+        padding: 20px 40px;
+        border-radius: 16px;
+        text-decoration: none;
+        font-size: 18px;
+        font-weight: 700;
+        box-shadow: 0 8px 24px rgba(75, 163, 199, 0.35);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .cta-button::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+        transition: left 0.5s ease;
+      }
+
+      .cta-button:hover::before {
+        left: 100%;
+      }
+
+      .cta-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 32px rgba(75, 163, 199, 0.45);
+      }
+
+      .cta-button-secondary {
+        background: white;
+        color: #4ba3c7;
+        border: 2px solid #4ba3c7;
+        box-shadow: 0 4px 16px rgba(75, 163, 199, 0.15);
+      }
+
+      .cta-button-secondary:hover {
+        background: #f8fcff;
+        box-shadow: 0 8px 24px rgba(75, 163, 199, 0.25);
+      }
+
+      /* Download Section */
+      .download-section {
+        background: linear-gradient(135deg, #4ba3c7 0%, #63d1b3 100%);
+        padding: 80px 0;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .download-section::before {
+        content: "📱";
+        position: absolute;
+        font-size: 300px;
+        opacity: 0.08;
+        top: -80px;
+        right: -50px;
+        animation: pulse 3s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        0%, 100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+
+      .download-content {
+        text-align: center;
+        position: relative;
+        z-index: 2;
+      }
+
+      .download-section h2 {
+        font-size: 48px;
+        color: white;
+        margin-bottom: 20px;
+        font-weight: 800;
+      }
+
+      .download-section p {
+        font-size: 22px;
+        color: rgba(255, 255, 255, 0.95);
+        margin-bottom: 40px;
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .download-btn-large {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        background: white;
+        color: #4ba3c7;
+        padding: 24px 48px;
+        border-radius: 16px;
+        text-decoration: none;
+        font-size: 20px;
+        font-weight: 700;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+      }
+
+      .download-btn-large:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+      }
+
+      .download-icon {
+        font-size: 28px;
+      }
+
+      .app-info {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        margin-top: 40px;
+        flex-wrap: wrap;
+      }
+
+      .info-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: white;
+        font-size: 16px;
+      }
+
+      .info-item-icon {
+        font-size: 24px;
+      }
+
+      /* Hands Illustration */
+      .hands-illustration {
+        margin: 60px auto 0;
+        max-width: 350px;
+      }
+
+      .hands {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 30px;
+        position: relative;
+      }
+
+      .hand {
+        font-size: 140px;
+        animation: wave 2.5s ease-in-out infinite;
+        filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.1));
+      }
+
+      .hand.left {
+        animation-delay: 0.2s;
+      }
+
+      .heart {
+        font-size: 70px;
+        position: absolute;
+        animation: heartbeat 1.8s ease-in-out infinite;
+        filter: drop-shadow(0 4px 12px rgba(255, 193, 7, 0.3));
+      }
+
+      @keyframes wave {
+        0%, 100% {
+          transform: rotate(0deg);
+        }
+        25% {
+          transform: rotate(-12deg);
+        }
+        75% {
+          transform: rotate(12deg);
+        }
+      }
+
+      @keyframes heartbeat {
+        0%, 100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.15);
+        }
+      }
+
+      /* Section Styles */
+      section {
+        padding: 100px 0;
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: 48px;
+        color: #1a1a2e;
+        margin-bottom: 20px;
+        font-weight: 800;
+        letter-spacing: -1px;
+      }
+
+      .section-subtitle {
+        text-align: center;
+        font-size: 22px;
+        color: #4a5568;
+        margin-bottom: 70px;
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+        font-weight: 500;
+      }
+
+      /* How it Works */
+      .how-it-works {
+        background: #f8fcff;
+      }
+
+      .steps-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 32px;
+        margin-top: 60px;
+      }
+
+      .step-card {
+        text-align: center;
+        padding: 48px 36px;
+        border-radius: 24px;
+        background: white;
+        transition: all 0.4s ease;
+        border: 2px solid transparent;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .step-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #4ba3c7, #63d1b3);
+        transform: scaleX(0);
+        transition: transform 0.4s ease;
+      }
+
+      .step-card:hover {
+        transform: translateY(-12px);
+        box-shadow: 0 20px 40px rgba(75, 163, 199, 0.2);
+        border-color: rgba(75, 163, 199, 0.3);
+      }
+
+      .step-card:hover::before {
+        transform: scaleX(1);
+      }
+
+      .step-icon {
+        font-size: 80px;
+        margin-bottom: 24px;
+        display: inline-block;
+        animation: bounce 2s ease-in-out infinite;
+      }
+
+      @keyframes bounce {
+        0%, 100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      .step-number {
+        display: inline-block;
+        width: 48px;
+        height: 48px;
+        background: linear-gradient(135deg, #4ba3c7, #63d1b3);
+        color: white;
+        border-radius: 50%;
+        line-height: 48px;
+        font-weight: 800;
+        margin-bottom: 20px;
+        font-size: 20px;
+        box-shadow: 0 4px 12px rgba(75, 163, 199, 0.3);
+      }
+
+      .step-card h3 {
+        font-size: 24px;
+        color: #1a1a2e;
+        margin-bottom: 16px;
+        font-weight: 700;
+      }
+
+      .step-card p {
+        color: #4a5568;
+        font-size: 16px;
+        line-height: 1.7;
+      }
+
+      /* Benefits Section */
+      .benefits {
+        background: white;
+      }
+
+      .benefits-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 32px;
+        margin-top: 60px;
+      }
+
+      .benefit-card {
+        background: linear-gradient(135deg, #f8fcff 0%, #ffffff 100%);
+        padding: 48px;
+        border-radius: 24px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        border-left: 6px solid #63d1b3;
+        transition: all 0.3s ease;
+      }
+
+      .benefit-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+      }
+
+      .benefit-card h3 {
+        font-size: 24px;
+        color: #4ba3c7;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 700;
+      }
+
+      .benefit-icon {
+        font-size: 32px;
+      }
+
+      .benefit-card ul {
+        list-style: none;
+        padding-left: 0;
+      }
+
+      .benefit-card li {
+        padding: 12px 0;
+        color: #2d3748;
+        position: relative;
+        padding-left: 36px;
+        font-size: 16px;
+        line-height: 1.6;
+      }
+
+      .benefit-card li::before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        color: #63d1b3;
+        font-weight: 800;
+        font-size: 22px;
+      }
+
+      /* Final CTA */
+      .final-cta {
+        background: linear-gradient(135deg, #1a1a2e 0%, #2d3748 100%);
+        color: white;
+        text-align: center;
+        padding: 120px 20px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .final-cta::before {
+        content: "";
+        position: absolute;
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(circle, rgba(99, 209, 179, 0.15) 0%, transparent 70%);
+        top: -100px;
+        left: 10%;
+        border-radius: 50%;
+      }
+
+      .final-cta::after {
+        content: "";
+        position: absolute;
+        width: 350px;
+        height: 350px;
+        background: radial-gradient(circle, rgba(75, 163, 199, 0.15) 0%, transparent 70%);
+        bottom: -100px;
+        right: 10%;
+        border-radius: 50%;
+      }
+
+      .final-cta-content {
+        position: relative;
+        z-index: 2;
+      }
+
+      .final-cta h2 {
+        font-size: 56px;
+        margin-bottom: 24px;
+        font-weight: 800;
+        letter-spacing: -1px;
+      }
+
+      .final-cta p {
+        font-size: 24px;
+        margin-bottom: 48px;
+        opacity: 0.95;
+        font-weight: 500;
+      }
+
+      .final-cta .cta-button {
+        background: linear-gradient(135deg, #63d1b3 0%, #4ba3c7 100%);
+        color: white;
+        font-size: 20px;
+        padding: 22px 48px;
+      }
+
+      /* Footer */
+      footer {
+        background: #0f0f1e;
+        color: white;
+        padding: 60px 0 40px;
+        text-align: center;
+      }
+
+      .footer-links {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        margin-bottom: 32px;
+        flex-wrap: wrap;
+      }
+
+      .footer-links a {
+        color: white;
+        text-decoration: none;
+        opacity: 0.8;
+        transition: all 0.3s ease;
+        font-weight: 500;
+      }
+
+      .footer-links a:hover {
+        opacity: 1;
+        color: #63d1b3;
+      }
+
+      footer p {
+        opacity: 0.7;
+        font-size: 15px;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .hero h1 {
+          font-size: 42px;
+        }
+
+        .hero .subtitle {
+          font-size: 19px;
+        }
+
+        .section-title {
+          font-size: 36px;
+        }
+
+        .download-section h2 {
+          font-size: 36px;
+        }
+
+        .final-cta h2 {
+          font-size: 38px;
+        }
+
+        .steps-grid,
+        .benefits-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .cta-buttons {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .download-btn-header {
+          display: none;
+        }
+
+        .logo-text {
+          font-size: 22px;
+        }
+
+        .logo-img {
+          width: 50px;
+          height: 50px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="container">
+        <div class="header-content">
+          <a href="#" class="logo">
+            <img src="maozinha.png" alt="Mãozinhas Logo" class="logo-img">
+            <span class="logo-text">MÃOZINHAS</span>
+          </a>
+          <a href="https://drive.google.com/file/d/1aThD-GUrJECeiTacP1pdR7gpKK6xVHdR/view?usp=drive_link" class="download-btn-header" download>
+            <span>📱</span>
+            <span>Baixar App</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <h1>
+            Um jeito <span class="hero-gradient-text">gentil</span> de ensinar<br>
+            autonomia às crianças
+          </h1>
+          <p class="subtitle">
+            Mãozinhas transforma tarefas em pequenas conquistas, ajudando crianças
+            neurodivergentes a criarem rotina, foco e confiança.
+          </p>
+          
+          <div class="cta-buttons">
+            <a href="https://drive.google.com/file/d/1aThD-GUrJECeiTacP1pdR7gpKK6xVHdR/view?usp=drive_link" class="cta-button" download>
+              <span>📱</span>
+              <span>Baixar Aplicativo</span>
+            </a>
+            <a href="#waitlist" class="cta-button cta-button-secondary">
+              <span>✨</span>
+              <span>Entrar na Lista de Espera</span>
+            </a>
+          </div>
+
+          <div class="hands-illustration">
+            <div class="hands">
+              <span class="hand left">🤚</span>
+              <span class="heart">💛</span>
+              <span class="hand right">🤚</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Section -->
+    <section class="download-section">
+      <div class="container">
+        <div class="download-content">
+          <h2>Baixe o Mãozinhas Agora!</h2>
+          <p>
+            Disponível para Android. Comece hoje mesmo a transformar a rotina da sua família.
+          </p>
+          <a href="https://drive.google.com/file/d/1aThD-GUrJECeiTacP1pdR7gpKK6xVHdR/view?usp=drive_link" class="download-btn-large" download>
+            <span class="download-icon">📥</span>
+            <span>Download APK (23 MB)</span>
+          </a>
+          
+          <div class="app-info">
+            <div class="info-item">
+              <span class="info-item-icon">✅</span>
+              <span>Grátis</span>
+            </div>
+            <div class="info-item">
+              <span class="info-item-icon">🔒</span>
+              <span>Seguro</span>
+            </div>
+            <div class="info-item">
+              <span class="info-item-icon">📱</span>
+              <span>Android 5.0+</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+      <div class="container">
+        <h2 class="section-title">Como funciona?</h2>
+        <p class="section-subtitle">
+          Simples, visual e feito com carinho para toda a família
+        </p>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-number">1</div>
+            <div class="step-icon">📝</div>
+            <h3>Pais cadastram tarefas</h3>
+            <p>
+              Crie listas de atividades do dia a dia de forma rápida e
+              personalizada
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">2</div>
+            <div class="step-icon">🎯</div>
+            <h3>Crianças cumprem missões</h3>
+            <p>
+              Interface visual e intuitiva que torna cada tarefa uma pequena
+              conquista
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">3</div>
+            <div class="step-icon">⭐</div>
+            <h3>Ganham pontos e recompensas</h3>
+            <p>Sistema de gamificação positivo que celebra cada progresso</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">4</div>
+            <div class="step-icon">🤗</div>
+            <h3>Mascote incentiva conquistas</h3>
+            <p>
+              Um amiguinho digital que acompanha, celebra e motiva cada passo
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits for Children -->
+    <section class="benefits">
+      <div class="container">
+        <h2 class="section-title">Benefícios para as crianças</h2>
+        <p class="section-subtitle">
+          Desenvolvendo autonomia com afeto e respeito ao ritmo de cada um
+        </p>
+
+        <div class="benefits-grid">
+          <div class="benefit-card">
+            <h3><span class="benefit-icon">🎯</span> Foco e Atenção</h3>
+            <ul>
+              <li>Ajuda crianças com TDAH a manterem foco nas tarefas</li>
+              <li>Interface sem distrações desnecessárias</li>
+              <li>Lembretes visuais claros e objetivos</li>
+            </ul>
+          </div>
+
+          <div class="benefit-card">
+            <h3><span class="benefit-icon">😌</span> Reduz Ansiedade</h3>
+            <ul>
+              <li>Rotina visual que traz previsibilidade</li>
+              <li>Crianças sabem o que esperar do dia</li>
+              <li>Menos surpresas, mais tranquilidade</li>
+            </ul>
+          </div>
+
+          <div class="benefit-card">
+            <h3><span class="benefit-icon">🧩</span> Ideal para TEA</h3>
+            <ul>
+              <li>Interface simples e previsível</li>
+              <li>Comunicação clara com ícones visuais</li>
+              <li>Respeita necessidades sensoriais</li>
+            </ul>
+          </div>
+
+          <div class="benefit-card">
+            <h3><span class="benefit-icon">💪</span> Autonomia e Autoestima</h3>
+            <ul>
+              <li>Reforço positivo a cada conquista</li>
+              <li>Sem punições, só incentivos</li>
+              <li>Criança aprende no próprio ritmo</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits for Parents -->
+    <section class="how-it-works">
+      <div class="container">
+        <h2 class="section-title">Benefícios para os pais</h2>
+        <p class="section-subtitle">
+          Menos sobrecarga, mais conexão com seu filho
+        </p>
+
+        <div class="benefits-grid">
+          <div class="benefit-card">
+            <h3>
+              <span class="benefit-icon">📅</span> Organização Simplificada
+            </h3>
+            <ul>
+              <li>Melhora a rotina familiar sem esforço</li>
+              <li>Tudo em um único lugar e acessível</li>
+              <li>Configure uma vez, use todos os dias</li>
+            </ul>
+          </div>
+
+          <div class="benefit-card">
+            <h3>
+              <span class="benefit-icon">🎓</span> Educação com Responsabilidade
+            </h3>
+            <ul>
+              <li>Ensina responsabilidade de forma leve</li>
+              <li>Crianças entendem a importância das tarefas</li>
+              <li>Aprendem sem pressão ou estresse</li>
+            </ul>
+          </div>
+
+          <div class="benefit-card">
+            <h3><span class="benefit-icon">📊</span> Acompanhamento Fácil</h3>
+            <ul>
+              <li>Dashboard simples para ver evolução</li>
+              <li>Relatórios de progresso intuitivos</li>
+              <li>Identifique padrões e melhorias</li>
+            </ul>
+          </div>
+
+          <div class="benefit-card">
+            <h3><span class="benefit-icon">😊</span> Menos Conflitos</h3>
+            <ul>
+              <li>Reduz repetição de comandos</li>
+              <li>Criança tem autonomia para lembrar</li>
+              <li>Mais tempo de qualidade em família</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta" id="waitlist">
+      <div class="container">
+        <div class="final-cta-content">
+          <h2>Pronto para começar?</h2>
+          <p>Transforme a rotina da sua família hoje mesmo</p>
+          <a href="https://drive.google.com/file/d/1aThD-GUrJECeiTacP1pdR7gpKK6xVHdR/view?usp=drive_link" class="cta-button" download>
+            <span>📱</span>
+            <span>Baixar Mãozinhas Agora</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-links">
+          <a href="#sobre">Sobre</a>
+          <a href="#contato">Contato</a>
+          <a href="#privacidade">Privacidade</a>
+        </div>
+        <p>&copy; 2025 Mãozinhas. Todos os direitos reservados.</p>
+        <p style="margin-top: 16px; opacity: 0.6; font-size: 14px">
+          Feito com 💛 para famílias especiais
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
